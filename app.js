@@ -360,9 +360,10 @@
     g.updateMatrixWorld(true);
 
     var seat = g.localToWorld(new THREE.Vector3(0, 0, -0.35));
+    var gapX = (window.innerWidth < 640) ? 1.45 : 1.15;
     var slots = [
-      g.localToWorld(new THREE.Vector3(-1.15, 2.45, 0.45)),
-      g.localToWorld(new THREE.Vector3(1.15, 2.45, 0.45))
+      g.localToWorld(new THREE.Vector3(-gapX, 2.45, 0.45)),
+      g.localToWorld(new THREE.Vector3(gapX, 2.45, 0.45))
     ];
 
     var lbl = texCanvas(640, 150);
@@ -379,7 +380,8 @@
     c.fillText(st.name, 596, 76);
     lbl.tex.needsUpdate = true;
     var sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: lbl.tex, transparent: true, depthWrite: false }));
-    sign.scale.set(3.3, 0.78, 1);
+    var signK = (window.innerWidth < 640) ? 1.42 : 1;
+    sign.scale.set(3.3 * signK, 0.78 * signK, 1);
     var dz = (st.door === 'n') ? -halfD : (st.door === 's') ? halfD : 0;
     var dx = (st.door === 'e') ? halfW : (st.door === 'w') ? -halfW : 0;
     sign.position.set(0, WALL_H + 2.42, 0);
@@ -442,7 +444,8 @@
   function buildCard(task) {
     var t = texCanvas(CARD_W, CARD_H);
     var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t.tex, transparent: true, depthWrite: false }));
-    sp.scale.set(1.8, 1.0, 1);
+    var ck = (window.innerWidth < 640) ? 1.22 : 1;
+    sp.scale.set(1.8 * ck, 1.0 * ck, 1);
     sp.userData = { kind: 'task', id: task.id, cv: t };
     sp.visible = false;
     return sp;
