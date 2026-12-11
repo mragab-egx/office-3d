@@ -384,7 +384,7 @@
     sign.scale.set(3.3 * signK, 0.78 * signK, 1);
     var dz = (st.door === 'n') ? -halfD : (st.door === 's') ? halfD : 0;
     var dx = (st.door === 'e') ? halfW : (st.door === 'w') ? -halfW : 0;
-    sign.position.set(0, WALL_H + 3.05, 0);
+    sign.position.set(0, WALL_H + 3.05, halfD - 0.6);
     g.add(sign);
 
     parent.add(g);
