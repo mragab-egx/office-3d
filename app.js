@@ -901,8 +901,9 @@
     ndc.y = -((cy - r.top) / r.height) * 2 + 1;
     ray.setFromCamera(ndc, camera);
     var objs = [];
-    S.emps.forEach(function (e) { if (e.obj.visible) objs.push(e.obj); });
-    S.tasks.forEach(function (t) { if (t.card.visible) objs.push(t.card); });
+    function onShownFloor(o) { return o.visible && o.parent && o.parent.visible; }
+    S.emps.forEach(function (e) { if (onShownFloor(e.obj)) objs.push(e.obj); });
+    S.tasks.forEach(function (t) { if (onShownFloor(t.card)) objs.push(t.card); });
     S.signs.forEach(function (s) { if (s.userData.floor === S_floor) objs.push(s); });
     var hits = ray.intersectObjects(objs, true);
     for (var i = 0; i < hits.length; i++) {
