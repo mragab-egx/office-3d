@@ -114,16 +114,26 @@
     orb.theta = narrow ? -1.45 : 0.20;
     applyCam();
   }
+  function setSignLift(activeId) {
+    S.signs.forEach(function (sg) {
+      var u = sg.userData;
+      if (!u.base) u.base = sg.position.clone();
+      if (u.id === activeId) sg.position.set(u.base.x, u.base.y + 3.2, u.base.z - 3.0);
+      else sg.position.copy(u.base);
+    });
+  }
   function focusStation(id) {
     var st = S.stations[id];
     if (!st || !st.focus) return;
     if (S.focus === id) { unfocus(); return; }
     S.focus = id;
+    setSignLift(id);
     S.camTo = st.focus.clone();
     S.radiusTo = (window.innerWidth < 640) ? 26 : 11;
   }
   function unfocus() {
     S.focus = null;
+    setSignLift(null);
     var f = S_floors.filter(function (x) { return x.id === S_floor; })[0] || S_floors[0];
     S.camTo = new THREE.Vector3(f.cx, f.y + 1.2, f.cz);
     S.radiusTo = fitRadius();
@@ -134,6 +144,7 @@
     S_floor = id;
     S.focus = null;
     S.radiusTo = null;
+    if (S.signs.length) setSignLift(null);
     var f = S_floors.filter(function (x) { return x.id === id; })[0] || S_floors[0];
     S_floors.forEach(function (x) { x.group.visible = (x.id === id); });
     S.camTo = new THREE.Vector3(f.cx, f.y + 1.2, f.cz);
