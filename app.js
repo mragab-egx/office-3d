@@ -307,7 +307,7 @@
     var seatLocal = new THREE.Vector3(0, 0, -1.5);
     var seat = g.localToWorld(seatLocal.clone());
     var slots = [
-      [0, 1.85], [0, 2.95]
+      [0, 2.55], [0, 3.55]
     ].map(function (p) { return g.localToWorld(new THREE.Vector3(p[0], p[1], 0.15)); });
 
     var lbl = texCanvas(640, 160);
@@ -326,8 +326,8 @@
     c.beginPath(); c.arc(52, 80, 11, 0, Math.PI * 2); c.fill();
     lbl.tex.needsUpdate = true;
     var sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: lbl.tex, transparent: true, depthWrite: false }));
-    sign.scale.set(3.7, 0.93, 1);
-    sign.position.set(0, 4.75, 0);
+    sign.scale.set(3.5, 0.88, 1);
+    sign.position.set(0, 5.05, 0);
     g.add(sign);
 
     scene.add(g);
@@ -344,7 +344,7 @@
     var body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.6, 4, 14), bodyMat);
     body.position.y = 0.98; g.add(body);
     var torso = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.5, 14),
-      new THREE.MeshStandardMaterial({ color: col, roughness: 0.55, emissive: col, emissiveIntensity: 0.18 }));
+      new THREE.MeshStandardMaterial({ color: col, roughness: 0.55, emissive: col, emissiveIntensity: 0.3 }));
     torso.position.y = 1.0; g.add(torso);
     var head = new THREE.Mesh(new THREE.SphereGeometry(0.23, 20, 16), skinMat);
     head.position.y = 1.72; g.add(head);
@@ -388,7 +388,7 @@
   function buildCard(task) {
     var t = texCanvas(CARD_W, CARD_H);
     var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t.tex, transparent: true, depthWrite: false }));
-    sp.scale.set(1.95, 1.09, 1);
+    sp.scale.set(1.8, 1.0, 1);
     sp.userData = { kind: 'task', id: task.id, cv: t };
     sp.visible = false;
     scene.add(sp);
