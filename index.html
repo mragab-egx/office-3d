@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c14">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<meta name="description" content="مكتب شغل ثلاثي الأبعاد: موظفين، ورديات، ومهام حقيقية بعدّاد وقت.">
+<title>مكتب الشغل — 3D</title>
+<style>
+  :root{
+    --bg:#070c14; --panel:rgba(13,22,36,.86); --line:rgba(120,160,220,.18);
+    --txt:#e9f0fb; --muted:#8ea4c2; --run:#34d399; --wait:#fbbf24; --done:#7c8ba1; --hot:#f87171;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+  canvas{display:block;position:fixed;inset:0;touch-action:none}
+  #ui{position:fixed;inset:0;pointer-events:none;z-index:5}
+  #ui > *{pointer-events:auto}
+
+  /* ---------- top bar ---------- */
+  #top{position:absolute;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    background:linear-gradient(180deg,rgba(7,12,20,.92),rgba(7,12,20,0))}
+  .brand{display:flex;flex-direction:column;line-height:1.15;margin-inline-end:auto}
+  .brand b{font-size:15px;letter-spacing:.2px}
+  .brand span{font-size:11px;color:var(--muted)}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 10px;
+    border:1px solid var(--line);border-radius:999px;background:var(--panel);white-space:nowrap}
+  .chip b{font-weight:600}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--run);box-shadow:0 0 8px currentColor}
+  .btn{cursor:pointer;font:inherit;font-size:12px;padding:7px 11px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);color:var(--txt);transition:.15s}
+  .btn:hover{border-color:rgba(120,160,220,.45)}
+  .btn:active{transform:scale(.97)}
+  .btn.on{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.5)}
+
+  /* ---------- counters ---------- */
+  #counts{position:absolute;top:calc(58px + env(safe-area-inset-top));right:10px;
+    display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .cnt{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+  .cnt b{color:var(--txt);font-size:12px}
+
+  /* ---------- hint ---------- */
+  #hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px;white-space:nowrap;transition:opacity .6s}
+  #hint.hide{opacity:0}
+
+  /* ---------- panels ---------- */
+  .panel{position:absolute;top:calc(96px + env(safe-area-inset-top));left:10px;width:320px;
+    max-height:min(62vh,560px);overflow:auto;background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 18px 40px rgba(0,0,0,.45);display:none;overscroll-behavior:contain}
+  .panel.open{display:block;animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel h3{margin:0 0 2px;font-size:16px}
+  .panel .sub{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .close{position:absolute;top:10px;left:10px;width:26px;height:26px;border-radius:50%;
+    border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:14px;line-height:1}
+  .row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:7px 0;
+    border-bottom:1px dashed rgba(120,160,220,.14)}
+  .row:last-child{border-bottom:0}
+  .row span:first-child{color:var(--muted)}
+  .mono{font-variant-numeric:tabular-nums;font-weight:600}
+  .big{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+  .p-run{color:var(--run)} .p-wait{color:var(--wait)} .p-done{color:var(--done)} .p-hot{color:var(--hot)}
+  .tlist{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .tlist li{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:8px 10px;
+    border:1px solid var(--line);border-radius:10px;cursor:pointer;background:rgba(255,255,255,.02)}
+  .tlist li:hover{border-color:rgba(120,160,220,.45)}
+  .tlist li em{font-style:normal;color:var(--muted);font-size:11px}
+  .details{font-size:12.5px;line-height:1.65;color:#c9d6e8;margin-top:6px}
+
+  /* ---------- task sheet ---------- */
+  #sheet{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
+    max-height:56vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:12px;display:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  #sheet.open{display:block;animation:pop .18s ease-out}
+  #sheet h4{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+  .sgroup{font-size:11px;color:var(--muted);margin:10px 0 4px}
+  .item{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);
+    border-radius:11px;margin-bottom:6px;font-size:12.5px;cursor:pointer;background:rgba(255,255,255,.02)}
+  .item .ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item .stn{font-size:10.5px;color:var(--muted);white-space:nowrap}
+
+  /* ---------- loader / error ---------- */
+  #loader{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:10px;
+    align-items:center;justify-content:center;background:var(--bg);transition:opacity .5s}
+  #loader.gone{opacity:0;pointer-events:none}
+  .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(120,160,220,.2);
+    border-top-color:#3fb6f0;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  #loader p{font-size:12px;color:var(--muted);margin:0}
+  #err{display:none;font-size:12px;color:#ffb4b4;background:rgba(248,113,113,.12);
+    border:1px solid rgba(248,113,113,.35);border-radius:10px;padding:9px 11px;margin-top:10px;line-height:1.6}
+
+  @media (max-width:640px){
+    .brand span{display:none}
+    .panel{top:auto;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));
+      width:auto;max-height:52vh;border-radius:18px}
+    #counts{display:none}
+    #hint{bottom:calc(8px + env(safe-area-inset-bottom));font-size:10.5px;padding:5px 10px}
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="ui">
+  <div id="top">
+    <div class="brand">
+      <b>مكتب الشغل</b>
+      <span id="subtitle">مهام حقيقية بتمشي على المكتب</span>
+    </div>
+    <div class="chip"><i class="dot" id="shiftdot"></i><b id="shiftname">—</b><span id="shifthours" style="color:var(--muted)"></span></div>
+    <div class="chip mono" id="clock">--:--</div>
+    <button class="btn" id="shiftbtn" title="معاينة الورديات التانية">ورديات ↻</button>
+    <button class="btn" id="listbtn">المهام</button>
+  </div>
+
+  <div id="counts">
+    <div class="cnt"><b id="c-run">0</b> شغالة</div>
+    <div class="cnt"><b id="c-wait">0</b> مستنية</div>
+    <div class="cnt"><b id="c-done">0</b> خلصت</div>
+  </div>
+
+  <div id="hint">اسحب للدوران · اضغط على موظف أو مهمة</div>
+
+  <div class="panel" id="panel">
+    <button class="close" id="pclose">✕</button>
+    <div id="pbody"></div>
+  </div>
+
+  <div id="sheet">
+    <h4><span>كل المهام</span><button class="close" id="sclose" style="position:static">✕</button></h4>
+    <div id="sbody"></div>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="spin"></div>
+  <p>بيفتح المكتب…</p>
+  <div id="err"></div>
+</div>
+
+<script>
+(function () {
+  var SOURCES = [
+    'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',
+    'https://unpkg.com/three@0.160.0/build/three.min.js'
+  ];
+  function boot() {
+    var a = document.createElement('script');
+    a.src = 'app.js';
+    document.body.appendChild(a);
+  }
+  function tryLoad(i) {
+    if (i >= SOURCES.length) {
+      var e = document.getElementById('err');
+      e.style.display = 'block';
+      e.textContent = 'مش قادر أحمّل مكتبة three.js. جرّب تحديث الصفحة أو افتحها على شبكة تانية.';
+      var sp = document.querySelector('.spin'); if (sp) sp.style.display = 'none';
+      var p = document.querySelector('#loader p'); if (p) p.textContent = 'التحميل فشل';
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = SOURCES[i];
+    s.async = false;
+    s.onload = boot;
+    s.onerror = function () { tryLoad(i + 1); };
+    document.head.appendChild(s);
+  }
+  tryLoad(0);
+})();
+</script>
+</body>
+</html>
