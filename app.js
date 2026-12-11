@@ -118,7 +118,7 @@
     S.signs.forEach(function (sg) {
       var u = sg.userData;
       if (!u.base) u.base = sg.position.clone();
-      if (u.id === activeId) sg.position.set(u.base.x, u.base.y + 3.2, u.base.z - 3.0);
+      if (u.id === activeId) sg.position.set(u.base.x, u.base.y + 4.6, u.base.z);
       else sg.position.copy(u.base);
     });
   }
