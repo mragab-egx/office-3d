@@ -97,13 +97,13 @@
   function fitCamera() {
     var narrow = window.innerWidth < 640;
     var vFov = camera.fov * Math.PI / 180;
-    var halfH = narrow ? 11.0 : 11.7;
-    var halfW = narrow ? 9.4 : 14.8;
+    var halfH = narrow ? 10.0 : 11.7;
+    var halfW = narrow ? 11.2 : 14.8;
     var rH = halfH / Math.tan(vFov / 2);
     var hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
     var rW = halfW / Math.tan(hFov / 2);
-    orb.radius = clamp(Math.max(rH, rW) * (narrow ? 0.99 : 1.0), 16, narrow ? 46 : 46);
-    orb.phi = narrow ? 0.40 : 0.86;
+    orb.radius = clamp(Math.max(rH, rW) * (narrow ? 0.99 : 1.0), 16, narrow ? 52 : 46);
+    orb.phi = narrow ? 0.36 : 0.86;
     orb.theta = narrow ? -1.45 : 0.20;
     applyCam();
   }
