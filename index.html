@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070c14">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADLElEQVR42u3dvWoUYRSA4c2QyoBgka3shDSxsBCvQSxzBQopAta5itSChaBXkFK8BrGwMKWdlRaChbXFwBaOyu584845Z56nks0q68yb82V3fnJwtD5ZwVidTYCAEBACQkAgIASEgBAQCAgBISAEBAJCQAgIAYGAEBACQkAICASEgBAQAgIBISAEhIBAQAgIASEgEBACQkAICAGBgBAQAkJAICAEhIAQEAgIASEgBAQCQkAICAGBgBAQAkJACAgEhIAQEAICASEgBISAQEAICAEhIBAQ7Q5L/q8evnkf84V9ePrIBFJPzdcmoBx7qFhDB0frk5L1fHz+ONrLe/DiXb21rOYP0QHrCfuqBISA8Db+P/l6fTp8cH12U3V/vLr89Nsj51f3BTRNN8Ovlilp2M3wSzFL6tLVM+6ZSesZ8bRFT6ARQfR/Jeko2rWJ/vmhRlGXup7Uo2j0RAk1irwLo0RA7SMk1xBqnCJxhlBXo57e29vPUtRzcXNr9gQtYZhACCjO+pVlFZtk/YqziplACAgBISAEBOkCmvY46JMfr4Nv8ZenP6f6pyIcVTWBEBALD2iqVSz++jXhKhbkrKAoE6i9oVznlDXu/jjnlFnCqBJQywjJeErr6CkS6pTWWOdE9x3sdHg19YUZfQrbHxMNeGFGxCVs+yZqXNazZRYxL+sJel3YpoyFXFi4iSPdhYXuzrE/Je/OUSqgVZK771S6T1m1t/Hx902xu9wV/Bwo8h6qd4/EakvYjItdvTjmCajefSRN6P0tYepZ2ujt1KOhEAGpZ5kNORqPgBAQAkJADZb5MVpeU+2vLuBrIks9q7k+if58edb/4d7Vtd3ZbqftOe33+b6Phd05vjt88Pu3LyJIuj39EE2egP747fKPx4m/PU0gBISAEBACAgEhIASEgEBACAgBISAQEAJCQAgIBISAEBACQkAgIASEgBAQCAgBISAEBCEC+tuNj9xgKu/2NIFoMs+ve9rcAcnsyb49l/v7wrCEISAEhIBAQAgIASEgEBACQkAICASEgBAQAgIBISAEhIAQkE2AgBAQAkJAICAEhIAQEAgIASEgivoFXcfBixnnXZAAAAAASUVORK5CYII=">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مكتب الشغل">
 <meta name="description" content="مكتب شغل ثلاثي الأبعاد: موظفين، ورديات، ومهام حقيقية بعدّاد وقت.">
 <title>مكتب الشغل — 3D</title>
 <style>
@@ -156,7 +163,7 @@
   ];
   function boot() {
     var a = document.createElement('script');
-    a.src = 'app.js?v=6';
+    a.src = 'app.js?v=7';
     document.body.appendChild(a);
   }
   function tryLoad(i) {
@@ -176,6 +183,11 @@
     document.head.appendChild(s);
   }
   tryLoad(0);
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 })();
 </script>
 </body>
