@@ -97,13 +97,13 @@
   function fitCamera() {
     var narrow = window.innerWidth < 640;
     var vFov = camera.fov * Math.PI / 180;
-    var halfH = narrow ? 9.6 : 9.2;
-    var halfW = narrow ? 11.2 : 11.6;
+    var halfH = narrow ? 10.4 : 10.8;
+    var halfW = narrow ? 12.6 : 13.2;
     var rH = halfH / Math.tan(vFov / 2);
     var hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
     var rW = halfW / Math.tan(hFov / 2);
     orb.radius = clamp(Math.max(rH, rW) * (narrow ? 0.99 : 1.0), 16, narrow ? 58 : 46);
-    orb.phi = narrow ? 0.62 : 0.94;
+    orb.phi = narrow ? 0.60 : 0.86;
     orb.theta = narrow ? 0.02 : 0.20;
     applyCam();
   }
@@ -379,10 +379,10 @@
     c.fillText(st.name, 596, 76);
     lbl.tex.needsUpdate = true;
     var sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: lbl.tex, transparent: true, depthWrite: false }));
-    sign.scale.set(3.9, 0.92, 1);
+    sign.scale.set(3.3, 0.78, 1);
     var dz = (st.door === 'n') ? -halfD : (st.door === 's') ? halfD : 0;
     var dx = (st.door === 'e') ? halfW : (st.door === 'w') ? -halfW : 0;
-    sign.position.set(dx, WALL_H + 1.0, dz + (st.door === 'n' ? -0.2 : st.door === 's' ? 0.2 : 0));
+    sign.position.set(dx, WALL_H + 1.95, dz + (st.door === 'n' ? -0.35 : st.door === 's' ? 0.35 : 0));
     g.add(sign);
 
     parent.add(g);
