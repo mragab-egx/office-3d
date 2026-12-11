@@ -70,9 +70,9 @@
 
   var camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 200);
 
-  var hemi = new THREE.HemisphereLight(0x9db6e0, 0x141c2a, 0.85);
+  var hemi = new THREE.HemisphereLight(0xa8c2ea, 0x1a2333, 1.05);
   scene.add(hemi);
-  var sun = new THREE.DirectionalLight(0xffffff, 1.15);
+  var sun = new THREE.DirectionalLight(0xffffff, 1.35);
   sun.position.set(9, 16, 10);
   scene.add(sun);
   var fill = new THREE.DirectionalLight(0x5a7fbf, 0.35);
@@ -97,8 +97,8 @@
   function fitCamera() {
     var narrow = window.innerWidth < 640;
     var vFov = camera.fov * Math.PI / 180;
-    var halfH = narrow ? 7.4 : 8.8;
-    var halfW = narrow ? 8.8 : 10.8;
+    var halfH = narrow ? 7.2 : 8.0;
+    var halfW = narrow ? 8.6 : 9.9;
     var rH = halfH / Math.tan(vFov / 2);
     var hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
     var rW = halfW / Math.tan(hFov / 2);
@@ -176,7 +176,7 @@
   var FONT = 'system-ui, "Segoe UI", Tahoma, Arial, sans-serif';
 
   /* ---------------------------------------------------------------- floor */
-  var floorMat = new THREE.MeshStandardMaterial({ color: 0x0e1725, roughness: 0.94, metalness: 0.04 });
+  var floorMat = new THREE.MeshStandardMaterial({ color: 0x121d2d, roughness: 0.92, metalness: 0.05 });
   var floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 60), floorMat);
   floor.rotation.x = -Math.PI / 2;
   scene.add(floor);
@@ -306,11 +306,9 @@
 
     var seatLocal = new THREE.Vector3(0, 0, -1.95);
     var seat = g.localToWorld(seatLocal.clone());
-    var slots = [];
-    for (var i = 0; i < 4; i++) {
-      var col2 = i % 2, row = Math.floor(i / 2);
-      slots.push(g.localToWorld(new THREE.Vector3(col2 ? 1.25 : -1.25, 1.98 + row * 1.06, 0.15)));
-    }
+    var slots = [
+      [0, 1.82], [0, 2.86], [1.5, 1.82], [-1.5, 1.82]
+    ].map(function (p) { return g.localToWorld(new THREE.Vector3(p[0], p[1], 0.15)); });
 
     var lbl = texCanvas(640, 160);
     var c = lbl.ctx;
@@ -322,13 +320,14 @@
     c.textAlign = 'right'; c.textBaseline = 'middle';
     c.fillStyle = '#eaf2ff';
     c.fillText(st.name, 600, 82);
-    c.font = '400 44px ' + FONT;
-    c.textAlign = 'left';
-    c.fillText(st.icon, 30, 82);
+    roundRect(c, 26, 58, 52, 44, 12);
+    c.fillStyle = st.color; c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.92)';
+    c.beginPath(); c.arc(52, 80, 11, 0, Math.PI * 2); c.fill();
     lbl.tex.needsUpdate = true;
     var sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: lbl.tex, transparent: true, depthWrite: false }));
     sign.scale.set(4.3, 1.08, 1);
-    sign.position.set(0, 3.75, 0);
+    sign.position.set(0, 4.05, 0);
     g.add(sign);
 
     scene.add(g);
@@ -342,12 +341,15 @@
     var skinMat = new THREE.MeshStandardMaterial({ color: 0xe3bd93, roughness: 0.8 });
     var hairMat = new THREE.MeshStandardMaterial({ color: 0x15161c, roughness: 0.9 });
 
-    var body = new THREE.Mesh(new THREE.CapsuleGeometry(0.25, 0.54, 4, 12), bodyMat);
-    body.position.y = 0.96; g.add(body);
-    var head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 14), skinMat);
-    head.position.y = 1.65; g.add(head);
+    var body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.6, 4, 14), bodyMat);
+    body.position.y = 0.98; g.add(body);
+    var torso = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.5, 14),
+      new THREE.MeshStandardMaterial({ color: col, roughness: 0.55, emissive: col, emissiveIntensity: 0.18 }));
+    torso.position.y = 1.0; g.add(torso);
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.23, 20, 16), skinMat);
+    head.position.y = 1.72; g.add(head);
     var hair = new THREE.Mesh(new THREE.SphereGeometry(0.215, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
-    hair.position.y = 1.66; g.add(hair);
+    hair.position.y = 1.73; g.add(hair);
     var badge = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.035, 8, 20),
       new THREE.MeshBasicMaterial({ color: col }));
     badge.rotation.x = -Math.PI / 2; badge.position.y = 0.62; g.add(badge);
@@ -368,11 +370,11 @@
     nm.tex.needsUpdate = true;
     var tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: nm.tex, transparent: true, depthWrite: false }));
     tag.scale.set(1.55, 0.39, 1);
-    tag.position.set(0, 2.12, 0);
+    tag.position.set(0, 2.26, 0);
     g.add(tag);
 
-    var hit = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 2.15, 10), hitMat);
-    hit.position.y = 1.05;
+    var hit = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 2.3, 10), hitMat);
+    hit.position.y = 1.12;
     hit.userData = { kind: 'emp', id: emp.id };
     g.add(hit);
 
@@ -386,7 +388,7 @@
   function buildCard(task) {
     var t = texCanvas(CARD_W, CARD_H);
     var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t.tex, transparent: true, depthWrite: false }));
-    sp.scale.set(2.1, 1.18, 1);
+    sp.scale.set(1.95, 1.09, 1);
     sp.userData = { kind: 'task', id: task.id, cv: t };
     sp.visible = false;
     scene.add(sp);
@@ -528,8 +530,8 @@
     S.shift = sid;
     var sh = (S.data.shifts || []).filter(function (s) { return s.id === sid; })[0] || { name: sid, from: '', to: '', color: '#3fb6f0', sky: '#2b4a72' };
     var night = sid === 'night', eve = sid === 'evening';
-    hemi.intensity = night ? 0.42 : (eve ? 0.7 : 0.85);
-    sun.intensity = night ? 0.3 : (eve ? 0.85 : 1.15);
+    hemi.intensity = night ? 0.6 : (eve ? 0.9 : 1.05);
+    sun.intensity = night ? 0.55 : (eve ? 1.1 : 1.35);
     sun.color.set(night ? 0x6d86c8 : (eve ? 0xffb27a : 0xffffff));
     scene.background.set(night ? 0x05080f : (eve ? 0x0b0a14 : 0x070c14));
     scene.fog.color.copy(scene.background);
@@ -622,7 +624,7 @@
         return (order[a.status] === undefined ? 9 : order[a.status]) - (order[b.status] === undefined ? 9 : order[b.status]);
       });
       list.forEach(function (t, i) {
-        if (i >= st.slots.length) { t.card.visible = false; return; }
+        if (i >= 3) { t.card.visible = false; return; }
         t.card.visible = true;
         if (!t.fly) t.card.position.copy(st.slots[i]);
       });
