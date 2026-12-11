@@ -4,7 +4,7 @@
     "title": "مكتب الشغل",
     "timezone": "Africa/Cairo",
     "generated_at": "2026-12-11T07:20:00+02:00",
-    "note": "الموظفين تمثيل بصري لمهام حقيقية. الأوقات والعدادات حقيقية، ومفيش تنفيذ على سيرفر: الصفحة ستاتيك على GitHub Pages.",
+    "note": "الموظفين تمثيل بصري لمهام حقيقية. كل قسم في غرفة لوحده، والدورين الأرضي والأول. الصفحة ستاتيك على GitHub Pages: مفيش تنفيذ على سيرفر.",
     "source": "شغل محمد الفعلي: البورصة المصرية، الذهب، الأخبار، الفواتير، المؤشرات، الفيديوهات، السلامة المهنية"
   },
   "shifts": [
@@ -39,70 +39,98 @@
       "name": "البورصة المصرية",
       "icon": "📈",
       "color": "#3fb6f0",
-      "pos": [
-        -8.5,
-        -5.0
-      ]
+      "floor": 0,
+      "room": {
+        "x": -7.6,
+        "z": -6.4,
+        "w": 9.0,
+        "d": 6.4
+      },
+      "door": "s"
     },
     {
       "id": "gold",
       "name": "الذهب",
       "icon": "🥇",
       "color": "#f5c451",
-      "pos": [
-        -3.0,
-        -6.6
-      ]
+      "floor": 0,
+      "room": {
+        "x": 4.6,
+        "z": -6.4,
+        "w": 7.6,
+        "d": 6.4
+      },
+      "door": "s"
     },
     {
       "id": "news",
       "name": "الأخبار",
       "icon": "📰",
       "color": "#a78bfa",
-      "pos": [
-        2.6,
-        -6.6
-      ]
+      "floor": 1,
+      "room": {
+        "x": -7.6,
+        "z": -6.4,
+        "w": 9.0,
+        "d": 6.4
+      },
+      "door": "s"
     },
     {
       "id": "charts",
       "name": "المؤشرات والشارتس",
       "icon": "📊",
       "color": "#34d399",
-      "pos": [
-        8.2,
-        -5.0
-      ]
+      "floor": 1,
+      "room": {
+        "x": 4.6,
+        "z": -6.4,
+        "w": 7.6,
+        "d": 6.4
+      },
+      "door": "s"
     },
     {
       "id": "invoices",
       "name": "الفواتير والاشتراكات",
       "icon": "🧾",
       "color": "#f472b6",
-      "pos": [
-        -7.6,
-        4.6
-      ]
+      "floor": 0,
+      "room": {
+        "x": -7.6,
+        "z": 4.6,
+        "w": 9.0,
+        "d": 6.4
+      },
+      "door": "n"
     },
     {
       "id": "videos",
       "name": "الفيديوهات",
       "icon": "🎬",
       "color": "#fb923c",
-      "pos": [
-        -0.8,
-        6.2
-      ]
+      "floor": 0,
+      "room": {
+        "x": 4.6,
+        "z": 4.6,
+        "w": 7.6,
+        "d": 6.4
+      },
+      "door": "n"
     },
     {
       "id": "safety",
       "name": "السلامة المهنية",
       "icon": "🦺",
       "color": "#f87171",
-      "pos": [
-        6.8,
-        4.6
-      ]
+      "floor": 1,
+      "room": {
+        "x": -1.6,
+        "z": 4.6,
+        "w": 9.0,
+        "d": 6.4
+      },
+      "door": "n"
     }
   ],
   "employees": [
@@ -181,7 +209,7 @@
       "priority": "high",
       "repeat_minutes": 1440,
       "anchor": "2026-12-11T16:30:00+02:00",
-      "next_station": "charts",
+      "next_station": "invoices",
       "details": "بعد الإغلاق: الأسعار الرسمية من موقع البورصة المصرية، ومبوشر للمقارنة بس. النتيجة بتوصل على واتساب."
     },
     {
@@ -193,7 +221,7 @@
       "priority": "high",
       "repeat_minutes": 45,
       "anchor": "2026-12-11T07:00:00+02:00",
-      "next_station": "news",
+      "next_station": "gold",
       "details": "مقاومة 52,800 · دعم 50,000–50,150 مع متوسط 200 يوم (حوالي 50,146)."
     },
     {
@@ -215,7 +243,7 @@
       "priority": "high",
       "repeat_minutes": 20,
       "anchor": "2026-12-11T07:12:00+02:00",
-      "next_station": "news",
+      "next_station": "egx",
       "details": "آخر قراءة 3,773. الخط الهابط على 3,750، والكسر فوقه بيفتح استمرار."
     },
     {
@@ -237,7 +265,7 @@
       "priority": "high",
       "repeat_minutes": 1440,
       "anchor": "2026-12-11T08:30:00+02:00",
-      "next_station": "egx",
+      "next_station": "charts",
       "details": "قبل الافتتاح: أخبار + أسعار + نظرة على المؤشرات العالمية."
     },
     {
@@ -248,7 +276,7 @@
       "status": "done",
       "priority": "medium",
       "deadline": "2026-12-09T21:00:00+02:00",
-      "next_station": "egx",
+      "next_station": "charts",
       "details": "سيناريو 25 نقطة مقابل التثبيت اتبعت قبل القرار في 9/12."
     },
     {
@@ -270,7 +298,7 @@
       "priority": "medium",
       "repeat_minutes": 10,
       "anchor": "2026-12-11T07:24:00+02:00",
-      "next_station": "gold",
+      "next_station": "charts",
       "details": "داو، ناسداك، NVDA، TSLA، XAUUSD، DXY، US10Y، VIX."
     },
     {
@@ -304,7 +332,7 @@
       "priority": "high",
       "repeat_minutes": 25,
       "anchor": "2026-12-11T07:07:00+02:00",
-      "next_station": "egx",
+      "next_station": "news",
       "details": "النسخة المقفولة 9/12. الاختبار لسه على TMGH فريم يومي بس."
     },
     {
@@ -361,7 +389,7 @@
       "priority": "high",
       "repeat_minutes": 15,
       "anchor": "2026-12-11T07:18:00+02:00",
-      "next_station": "news",
+      "next_station": "invoices",
       "details": "أكبر هبوط في المشاهدة عند 4.5–7.5 ثانية. المطلوب: المثل في أول 3 ثواني وقفل الفيديو على أول لقطة."
     },
     {
@@ -372,7 +400,7 @@
       "status": "running",
       "priority": "high",
       "deadline": "2026-12-12T09:00:00+02:00",
-      "next_station": "invoices",
+      "next_station": "charts",
       "details": "بيتبعت للشركة كل شهر يوم 12 الساعة 9 الصبح. لو ما اتبعتش، تذكير يومي 7 مساءً."
     },
     {
@@ -407,6 +435,16 @@
       "deadline": "2026-12-09T14:00:00+02:00",
       "next_station": "safety",
       "details": "شغل TIA Portal على دورة الطوارئ، اتظبط 9/12."
+    }
+  ],
+  "floors": [
+    {
+      "id": 0,
+      "name": "الدور الأرضي"
+    },
+    {
+      "id": 1,
+      "name": "الدور الأول"
     }
   ]
 }
