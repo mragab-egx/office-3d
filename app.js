@@ -97,14 +97,14 @@
   function fitCamera() {
     var narrow = window.innerWidth < 640;
     var vFov = camera.fov * Math.PI / 180;
-    var halfH = narrow ? 11.2 : 11.7;
-    var halfW = narrow ? 13.8 : 14.8;
+    var halfH = narrow ? 11.0 : 11.7;
+    var halfW = narrow ? 9.4 : 14.8;
     var rH = halfH / Math.tan(vFov / 2);
     var hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
     var rW = halfW / Math.tan(hFov / 2);
-    orb.radius = clamp(Math.max(rH, rW) * (narrow ? 0.99 : 1.0), 16, narrow ? 58 : 46);
-    orb.phi = narrow ? 0.60 : 0.86;
-    orb.theta = narrow ? 0.02 : 0.20;
+    orb.radius = clamp(Math.max(rH, rW) * (narrow ? 0.99 : 1.0), 16, narrow ? 46 : 46);
+    orb.phi = narrow ? 0.40 : 0.86;
+    orb.theta = narrow ? -1.45 : 0.20;
     applyCam();
   }
 
@@ -361,8 +361,8 @@
 
     var seat = g.localToWorld(new THREE.Vector3(0, 0, -0.35));
     var slots = [
-      g.localToWorld(new THREE.Vector3(0, 2.45, 0.55)),
-      g.localToWorld(new THREE.Vector3(0, 3.45, 0.55))
+      g.localToWorld(new THREE.Vector3(-1.15, 2.45, 0.45)),
+      g.localToWorld(new THREE.Vector3(1.15, 2.45, 0.45))
     ];
 
     var lbl = texCanvas(640, 150);
