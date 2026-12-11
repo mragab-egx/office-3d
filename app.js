@@ -118,7 +118,8 @@
     S.signs.forEach(function (sg) {
       var u = sg.userData;
       if (!u.base) u.base = sg.position.clone();
-      if (u.id === activeId) sg.position.set(u.base.x, u.base.y + 4.6, u.base.z);
+      var lift = (window.innerWidth < 640) ? 4.6 : 1.7;
+      if (u.id === activeId) sg.position.set(u.base.x, u.base.y + lift, u.base.z);
       else sg.position.copy(u.base);
     });
   }
@@ -129,7 +130,7 @@
     S.focus = id;
     setSignLift(id);
     S.camTo = st.focus.clone();
-    S.radiusTo = (window.innerWidth < 640) ? 26 : 11;
+    S.radiusTo = (window.innerWidth < 640) ? 26 : 17;
   }
   function unfocus() {
     S.focus = null;
