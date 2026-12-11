@@ -118,6 +118,7 @@
     </div>
     <div class="chip"><i class="dot" id="shiftdot"></i><b id="shiftname">—</b><span id="shifthours" dir="ltr" style="color:var(--muted)"></span></div>
     <div class="chip mono" id="clock">--:--</div>
+    <button class="btn" id="floorbtn" title="بدّل الدور">الدور الأرضي</button>
     <button class="btn" id="shiftbtn" title="معاينة الورديات التانية">ورديات ↻</button>
     <button class="btn" id="listbtn">المهام</button>
   </div>
@@ -128,7 +129,7 @@
     <div class="cnt"><b id="c-done">0</b> خلصت</div>
   </div>
 
-  <div id="hint">اسحب للدوران · اضغط على موظف أو مهمة</div>
+  <div id="hint">اسحب للدوران · اضغط على موظف أو مهمة · الزرار فوق بيغيّر الدور</div>
 
   <div class="panel" id="panel">
     <button class="close" id="pclose">✕</button>
@@ -155,7 +156,7 @@
   ];
   function boot() {
     var a = document.createElement('script');
-    a.src = 'app.js?v=5';
+    a.src = 'app.js?v=6';
     document.body.appendChild(a);
   }
   function tryLoad(i) {
