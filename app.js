@@ -14,6 +14,9 @@
     shift: 'morning',
     preview: null,     // null = live, else shift id being previewed
     sel: null,         // {type:'emp'|'task', id}
+    signs: [],         // room name plates (tappable)
+    focus: null,       // station id the camera is zoomed on
+    radiusTo: null,    // camera radius tween target
     t0: performance.now()
   };
 
@@ -94,7 +97,7 @@
     );
     camera.lookAt(orb.target);
   }
-  function fitCamera() {
+  function fitRadius() {
     var narrow = window.innerWidth < 640;
     var vFov = camera.fov * Math.PI / 180;
     var halfH = narrow ? 10.0 : 11.7;
@@ -102,15 +105,35 @@
     var rH = halfH / Math.tan(vFov / 2);
     var hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
     var rW = halfW / Math.tan(hFov / 2);
-    orb.radius = clamp(Math.max(rH, rW) * (narrow ? 0.99 : 1.0), 16, narrow ? 52 : 46);
+    return clamp(Math.max(rH, rW) * (narrow ? 0.99 : 1.0), 16, narrow ? 52 : 46);
+  }
+  function fitCamera() {
+    var narrow = window.innerWidth < 640;
+    orb.radius = fitRadius();
     orb.phi = narrow ? 0.36 : 0.86;
     orb.theta = narrow ? -1.45 : 0.20;
     applyCam();
+  }
+  function focusStation(id) {
+    var st = S.stations[id];
+    if (!st || !st.focus) return;
+    if (S.focus === id) { unfocus(); return; }
+    S.focus = id;
+    S.camTo = st.focus.clone();
+    S.radiusTo = (window.innerWidth < 640) ? 20 : 16;
+  }
+  function unfocus() {
+    S.focus = null;
+    var f = S_floors.filter(function (x) { return x.id === S_floor; })[0] || S_floors[0];
+    S.camTo = new THREE.Vector3(f.cx, f.y + 1.2, f.cz);
+    S.radiusTo = fitRadius();
   }
 
   var S_floor = 0;
   function setFloor(id, instant) {
     S_floor = id;
+    S.focus = null;
+    S.radiusTo = null;
     var f = S_floors.filter(function (x) { return x.id === id; })[0] || S_floors[0];
     S_floors.forEach(function (x) { x.group.visible = (x.id === id); });
     S.camTo = new THREE.Vector3(f.cx, f.y + 1.2, f.cz);
@@ -133,7 +156,7 @@
     if (ids.length >= 2) {
       var pts = ids.map(function (k) { return pointers[k]; });
       var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      if (orb.pinch) orb.radius = clamp(orb.radius - (d - orb.pinch) * 0.09, 12, 46);
+      if (orb.pinch) { S.radiusTo = null; orb.radius = clamp(orb.radius - (d - orb.pinch) * 0.09, 12, 46); }
       orb.pinch = d;
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       applyCam();
@@ -161,6 +184,7 @@
   canvas.addEventListener('pointercancel', function (e) { delete pointers[e.pointerId]; orb.drag = false; orb.pinch = 0; });
   canvas.addEventListener('wheel', function (e) {
     e.preventDefault();
+    S.radiusTo = null;
     orb.radius = clamp(orb.radius + e.deltaY * 0.02, 12, 46);
     applyCam(); orb.idle = 0;
   }, { passive: false });
@@ -360,10 +384,12 @@
     g.updateMatrixWorld(true);
 
     var seat = g.localToWorld(new THREE.Vector3(0, 0, -0.35));
-    var gapX = (window.innerWidth < 640) ? 1.45 : 1.15;
+    var narrowB = window.innerWidth < 640;
+    var gapX = narrowB ? 1.30 : 1.15;
+    var cardY = narrowB ? 1.85 : 2.45;
     var slots = [
-      g.localToWorld(new THREE.Vector3(-gapX, 2.45, 0.45)),
-      g.localToWorld(new THREE.Vector3(gapX, 2.45, 0.45))
+      g.localToWorld(new THREE.Vector3(-gapX, cardY, 0.45)),
+      g.localToWorld(new THREE.Vector3(gapX, cardY, 0.45))
     ];
 
     var lbl = texCanvas(640, 150);
@@ -385,10 +411,13 @@
     var dz = (st.door === 'n') ? -halfD : (st.door === 's') ? halfD : 0;
     var dx = (st.door === 'e') ? halfW : (st.door === 'w') ? -halfW : 0;
     sign.position.set(0, WALL_H + 3.35, 0);
+    sign.userData = { kind: 'sign', id: st.id, floor: st.floor || 0 };
+    S.signs.push(sign);
     g.add(sign);
 
     parent.add(g);
-    return { id: st.id, name: st.name, icon: st.icon, color: st.color, group: g, seat: seat, slots: slots, floor: st.floor || 0 };
+    var flY = (S_floors[st.floor || 0] || S_floors[0]).y;
+    return { id: st.id, name: st.name, icon: st.icon, color: st.color, group: g, seat: seat, slots: slots, floor: st.floor || 0, focus: new THREE.Vector3(r.x, flY + 1.0, r.z) };
   }
 
   function buildAvatar(emp) {
@@ -863,11 +892,13 @@
     var objs = [];
     S.emps.forEach(function (e) { if (e.obj.visible) objs.push(e.obj); });
     S.tasks.forEach(function (t) { if (t.card.visible) objs.push(t.card); });
+    S.signs.forEach(function (s) { if (s.userData.floor === S_floor) objs.push(s); });
     var hits = ray.intersectObjects(objs, true);
     for (var i = 0; i < hits.length; i++) {
       var u = hits[i].object.userData;
       if (u && u.kind === 'emp') { selectEmp(u.id); return; }
       if (u && u.kind === 'task') { selectTask(u.id); return; }
+      if (u && u.kind === 'sign') { focusStation(u.id); return; }
     }
     closePanel();
   }
@@ -921,10 +952,16 @@
   function frame(now) {
     var dt = Math.min(0.06, (now - last) / 1000);
     last = now;
+    var camMoved = false;
     if (S.camTo && orb.target.distanceTo(S.camTo) > 0.02) {
       orb.target.lerp(S.camTo, 0.14);
-      applyCam();
+      camMoved = true;
     }
+    if (S.radiusTo != null) {
+      if (Math.abs(orb.radius - S.radiusTo) > 0.05) { orb.radius += (S.radiusTo - orb.radius) * 0.12; camMoved = true; }
+      else { orb.radius = S.radiusTo; S.radiusTo = null; camMoved = true; }
+    }
+    if (camMoved) applyCam();
     updateEmps(dt, now);
     updateTasks(now);
     if (!orb.drag && !S.sel) {
