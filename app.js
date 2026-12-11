@@ -380,11 +380,11 @@
     c.fillText(st.name, 596, 76);
     lbl.tex.needsUpdate = true;
     var sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: lbl.tex, transparent: true, depthWrite: false }));
-    var signK = (window.innerWidth < 640) ? 1.30 : 1;
+    var signK = (window.innerWidth < 640) ? 1.25 : 1;
     sign.scale.set(3.3 * signK, 0.78 * signK, 1);
     var dz = (st.door === 'n') ? -halfD : (st.door === 's') ? halfD : 0;
     var dx = (st.door === 'e') ? halfW : (st.door === 'w') ? -halfW : 0;
-    sign.position.set(0, WALL_H + 3.05, halfD - 0.6);
+    sign.position.set(0, WALL_H + 3.35, 0);
     g.add(sign);
 
     parent.add(g);
