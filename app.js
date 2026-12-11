@@ -120,7 +120,7 @@
     if (S.focus === id) { unfocus(); return; }
     S.focus = id;
     S.camTo = st.focus.clone();
-    S.radiusTo = (window.innerWidth < 640) ? 20 : 16;
+    S.radiusTo = (window.innerWidth < 640) ? 26 : 11;
   }
   function unfocus() {
     S.focus = null;
