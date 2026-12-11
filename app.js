@@ -945,4 +945,7 @@
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(build)
     .catch(showErr);
+  window.__dbg = function () {
+    return { floor: S_floor, emps: S.emps.map(function (e) { return { id: e.id, vis: e.obj.visible, st: e.state, parent: !!e.obj.parent, pos: [+e.obj.position.x.toFixed(1), +e.obj.position.y.toFixed(1), +e.obj.position.z.toFixed(1)], kids: e.obj.children.length }; }), stations: Object.keys(S.stations) };
+  };
 })();
