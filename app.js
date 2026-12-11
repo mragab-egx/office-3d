@@ -304,10 +304,10 @@
     g.lookAt(0, 0, -0.4);
     g.updateMatrixWorld(true);
 
-    var seatLocal = new THREE.Vector3(0, 0, -1.95);
+    var seatLocal = new THREE.Vector3(0, 0, -1.5);
     var seat = g.localToWorld(seatLocal.clone());
     var slots = [
-      [0, 1.82], [0, 2.86], [1.5, 1.82], [-1.5, 1.82]
+      [0, 1.85], [0, 2.95]
     ].map(function (p) { return g.localToWorld(new THREE.Vector3(p[0], p[1], 0.15)); });
 
     var lbl = texCanvas(640, 160);
@@ -326,8 +326,8 @@
     c.beginPath(); c.arc(52, 80, 11, 0, Math.PI * 2); c.fill();
     lbl.tex.needsUpdate = true;
     var sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: lbl.tex, transparent: true, depthWrite: false }));
-    sign.scale.set(4.3, 1.08, 1);
-    sign.position.set(0, 4.05, 0);
+    sign.scale.set(3.7, 0.93, 1);
+    sign.position.set(0, 4.75, 0);
     g.add(sign);
 
     scene.add(g);
@@ -546,7 +546,7 @@
         emp.activeStation = emp.home;
         emp.target.copy(seatOf(emp));
         emp.state = instant ? 'on' : 'entering';
-        if (instant) emp.obj.position.copy(emp.pos);
+        if (instant) { emp.pos.copy(emp.target); emp.obj.position.copy(emp.pos); }
       } else if (!on && emp.state !== 'off') {
         if (instant) { emp.state = 'off'; emp.obj.visible = false; }
         else { emp.state = 'leaving'; emp.target.set(0, 0, 10.4); }
@@ -624,7 +624,7 @@
         return (order[a.status] === undefined ? 9 : order[a.status]) - (order[b.status] === undefined ? 9 : order[b.status]);
       });
       list.forEach(function (t, i) {
-        if (i >= 3) { t.card.visible = false; return; }
+        if (i >= st.slots.length) { t.card.visible = false; return; }
         t.card.visible = true;
         if (!t.fly) t.card.position.copy(st.slots[i]);
       });
