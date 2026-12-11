@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "owner": "محمد رجب",
+    "title": "مكتب الشغل",
+    "timezone": "Africa/Cairo",
+    "generated_at": "2026-12-11T07:20:00+02:00",
+    "note": "الموظفين تمثيل بصري لمهام حقيقية. الأوقات والعدادات حقيقية، ومفيش تنفيذ على سيرفر: الصفحة ستاتيك على GitHub Pages.",
+    "source": "شغل محمد الفعلي: البورصة المصرية، الذهب، الأخبار، الفواتير، المؤشرات، الفيديوهات، السلامة المهنية"
+  },
+  "shifts": [
+    {
+      "id": "morning",
+      "name": "صباحي",
+      "from": "06:00",
+      "to": "14:00",
+      "color": "#f5c451",
+      "sky": "#2b4a72"
+    },
+    {
+      "id": "evening",
+      "name": "مسائي",
+      "from": "14:00",
+      "to": "22:00",
+      "color": "#f08a5d",
+      "sky": "#3a2a4a"
+    },
+    {
+      "id": "night",
+      "name": "ليلي",
+      "from": "22:00",
+      "to": "06:00",
+      "color": "#6f7dff",
+      "sky": "#0d1730"
+    }
+  ],
+  "stations": [
+    {
+      "id": "egx",
+      "name": "البورصة المصرية",
+      "icon": "📈",
+      "color": "#3fb6f0",
+      "pos": [
+        -8.5,
+        -5.0
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "الذهب",
+      "icon": "🥇",
+      "color": "#f5c451",
+      "pos": [
+        -3.0,
+        -6.6
+      ]
+    },
+    {
+      "id": "news",
+      "name": "الأخبار",
+      "icon": "📰",
+      "color": "#a78bfa",
+      "pos": [
+        2.6,
+        -6.6
+      ]
+    },
+    {
+      "id": "charts",
+      "name": "المؤشرات والشارتس",
+      "icon": "📊",
+      "color": "#34d399",
+      "pos": [
+        8.2,
+        -5.0
+      ]
+    },
+    {
+      "id": "invoices",
+      "name": "الفواتير والاشتراكات",
+      "icon": "🧾",
+      "color": "#f472b6",
+      "pos": [
+        -7.6,
+        4.6
+      ]
+    },
+    {
+      "id": "videos",
+      "name": "الفيديوهات",
+      "icon": "🎬",
+      "color": "#fb923c",
+      "pos": [
+        -0.8,
+        6.2
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "السلامة المهنية",
+      "icon": "🦺",
+      "color": "#f87171",
+      "pos": [
+        6.8,
+        4.6
+      ]
+    }
+  ],
+  "employees": [
+    {
+      "id": "e1",
+      "name": "نور",
+      "role": "محللة البورصة",
+      "station": "egx",
+      "shift": "morning",
+      "color": "#3fb6f0"
+    },
+    {
+      "id": "e2",
+      "name": "كريم",
+      "role": "متابع الذهب",
+      "station": "gold",
+      "shift": "morning",
+      "color": "#f5c451"
+    },
+    {
+      "id": "e3",
+      "name": "سلمى",
+      "role": "محررة الأخبار",
+      "station": "news",
+      "shift": "morning",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "e4",
+      "name": "طارق",
+      "role": "مهندس المؤشرات",
+      "station": "charts",
+      "shift": "morning",
+      "color": "#34d399"
+    },
+    {
+      "id": "e5",
+      "name": "هدى",
+      "role": "محاسبة الفواتير",
+      "station": "invoices",
+      "shift": "evening",
+      "color": "#f472b6"
+    },
+    {
+      "id": "e6",
+      "name": "ياسين",
+      "role": "منتج الفيديو",
+      "station": "videos",
+      "shift": "evening",
+      "color": "#fb923c"
+    },
+    {
+      "id": "e7",
+      "name": "مريم",
+      "role": "مسؤولة السلامة",
+      "station": "safety",
+      "shift": "night",
+      "color": "#f87171"
+    },
+    {
+      "id": "e8",
+      "name": "أمين",
+      "role": "مراقب الأسواق الليلية",
+      "station": "news",
+      "shift": "night",
+      "color": "#60a5fa"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-egx-scan",
+      "title": "اسكان ما بعد الإغلاق — 84 سهم",
+      "station": "egx",
+      "employee": "e1",
+      "status": "running",
+      "priority": "high",
+      "repeat_minutes": 1440,
+      "anchor": "2026-12-11T16:30:00+02:00",
+      "next_station": "charts",
+      "details": "بعد الإغلاق: الأسعار الرسمية من موقع البورصة المصرية، ومبوشر للمقارنة بس. النتيجة بتوصل على واتساب."
+    },
+    {
+      "id": "t-egx-levels",
+      "title": "مراجعة مستويات EGX30",
+      "station": "egx",
+      "employee": "e1",
+      "status": "running",
+      "priority": "high",
+      "repeat_minutes": 45,
+      "anchor": "2026-12-11T07:00:00+02:00",
+      "next_station": "news",
+      "details": "مقاومة 52,800 · دعم 50,000–50,150 مع متوسط 200 يوم (حوالي 50,146)."
+    },
+    {
+      "id": "t-isph",
+      "title": "ISPH — انتظار دخول 9.63–9.68",
+      "station": "egx",
+      "employee": "e1",
+      "status": "waiting",
+      "priority": "medium",
+      "next_station": "egx",
+      "details": "سيناريو مفتوح من 22/11. مفيش شراء اتنفذ، ومستني تأكيد عند الدعم."
+    },
+    {
+      "id": "t-gold-ounce",
+      "title": "فحص الأونصة فوق 3,750",
+      "station": "gold",
+      "employee": "e2",
+      "status": "running",
+      "priority": "high",
+      "repeat_minutes": 20,
+      "anchor": "2026-12-11T07:12:00+02:00",
+      "next_station": "news",
+      "details": "آخر قراءة 3,773. الخط الهابط على 3,750، والكسر فوقه بيفتح استمرار."
+    },
+    {
+      "id": "t-gold-support",
+      "title": "تنبيه دعم 3,505",
+      "station": "gold",
+      "employee": "e2",
+      "status": "waiting",
+      "priority": "high",
+      "next_station": "gold",
+      "details": "التنبيه متسلح ومستني السعر يلمس الدعم."
+    },
+    {
+      "id": "t-brief",
+      "title": "بريف الصباح — أخبار السوق",
+      "station": "news",
+      "employee": "e3",
+      "status": "running",
+      "priority": "high",
+      "repeat_minutes": 1440,
+      "anchor": "2026-12-11T08:30:00+02:00",
+      "next_station": "egx",
+      "details": "قبل الافتتاح: أخبار + أسعار + نظرة على المؤشرات العالمية."
+    },
+    {
+      "id": "t-fed",
+      "title": "قرار الفيدرالي وأثره",
+      "station": "news",
+      "employee": "e3",
+      "status": "done",
+      "priority": "medium",
+      "deadline": "2026-12-09T21:00:00+02:00",
+      "next_station": "egx",
+      "details": "سيناريو 25 نقطة مقابل التثبيت اتبعت قبل القرار في 9/12."
+    },
+    {
+      "id": "t-cbe",
+      "title": "تنبيه اجتماع البنك المركزي",
+      "station": "news",
+      "employee": "e3",
+      "status": "waiting",
+      "priority": "medium",
+      "next_station": "news",
+      "details": "تنبيه قبل الاجتماع بأسبوع مع التوقعات والأثر على البورصة."
+    },
+    {
+      "id": "t-global",
+      "title": "متابعة الأسواق العالمية",
+      "station": "news",
+      "employee": "e8",
+      "status": "running",
+      "priority": "medium",
+      "repeat_minutes": 10,
+      "anchor": "2026-12-11T07:24:00+02:00",
+      "next_station": "gold",
+      "details": "داو، ناسداك، NVDA، TSLA، XAUUSD، DXY، US10Y، VIX."
+    },
+    {
+      "id": "t-vodafone",
+      "title": "فاتورة فودافون RED",
+      "station": "invoices",
+      "employee": "e5",
+      "status": "running",
+      "priority": "medium",
+      "deadline": "2027-01-02T09:00:00+02:00",
+      "next_station": "invoices",
+      "details": "الاستحقاق يوم 4. التذكير قبلها بيومين على m.ragab.g@gmail.com."
+    },
+    {
+      "id": "t-gemini",
+      "title": "إلغاء اشتراك Gemini",
+      "station": "invoices",
+      "employee": "e5",
+      "status": "running",
+      "priority": "low",
+      "deadline": "2027-03-01T09:00:00+02:00",
+      "next_station": "invoices",
+      "details": "تذكير 1 مارس 2027. الخطة 5 تيرا مستخدم منها حوالي 7 جيجا."
+    },
+    {
+      "id": "t-goba",
+      "title": "اختبار Goba V5 على TMGH",
+      "station": "charts",
+      "employee": "e4",
+      "status": "running",
+      "priority": "high",
+      "repeat_minutes": 25,
+      "anchor": "2026-12-11T07:07:00+02:00",
+      "next_station": "egx",
+      "details": "النسخة المقفولة 9/12. الاختبار لسه على TMGH فريم يومي بس."
+    },
+    {
+      "id": "t-random",
+      "title": "إعادة اختبار ORAS و AMOC",
+      "station": "charts",
+      "employee": "e4",
+      "status": "waiting",
+      "priority": "high",
+      "next_station": "charts",
+      "details": "الدخول العشوائي كسب على 4 أسهم، والبيانات مكسورة على ORAS و AMOC. محتاج إعادة على بيانات المنصة."
+    },
+    {
+      "id": "t-shalboka",
+      "title": "لوحة Shalboka — نسخة جديدة",
+      "station": "charts",
+      "employee": "e4",
+      "status": "done",
+      "priority": "low",
+      "deadline": "2026-12-08T20:00:00+02:00",
+      "next_station": "charts",
+      "details": "نسخة V5.3 اتبعتت على تليجرام."
+    },
+    {
+      "id": "t-short-17",
+      "title": "شورت 17:00 — جدولة النشر",
+      "station": "videos",
+      "employee": "e6",
+      "status": "running",
+      "priority": "medium",
+      "repeat_minutes": 1440,
+      "anchor": "2026-12-11T17:00:00+02:00",
+      "next_station": "videos",
+      "details": "قناة «حكمة × قصة». النشر على يوتيوب شورتس."
+    },
+    {
+      "id": "t-short-21",
+      "title": "شورت 21:00 — جدولة النشر",
+      "station": "videos",
+      "employee": "e6",
+      "status": "running",
+      "priority": "medium",
+      "repeat_minutes": 1440,
+      "anchor": "2026-12-11T21:00:00+02:00",
+      "next_station": "videos",
+      "details": "نفس اليوم، الشورت التاني على 21:00."
+    },
+    {
+      "id": "t-retention",
+      "title": "إصلاح أول 3 ثواني",
+      "station": "videos",
+      "employee": "e6",
+      "status": "running",
+      "priority": "high",
+      "repeat_minutes": 15,
+      "anchor": "2026-12-11T07:18:00+02:00",
+      "next_station": "news",
+      "details": "أكبر هبوط في المشاهدة عند 4.5–7.5 ثانية. المطلوب: المثل في أول 3 ثواني وقفل الفيديو على أول لقطة."
+    },
+    {
+      "id": "t-safety-walk",
+      "title": "تقرير safety walk الشهري",
+      "station": "safety",
+      "employee": "e7",
+      "status": "running",
+      "priority": "high",
+      "deadline": "2026-12-12T09:00:00+02:00",
+      "next_station": "invoices",
+      "details": "بيتبعت للشركة كل شهر يوم 12 الساعة 9 الصبح. لو ما اتبعتش، تذكير يومي 7 مساءً."
+    },
+    {
+      "id": "t-gas-ideas",
+      "title": "فكرتين سلامة لمحطة الغاز",
+      "station": "safety",
+      "employee": "e7",
+      "status": "running",
+      "priority": "medium",
+      "repeat_minutes": 1440,
+      "anchor": "2026-12-11T22:30:00+02:00",
+      "next_station": "safety",
+      "details": "كل ليلة 10:30 مساءً، لحد ما يقفلها."
+    },
+    {
+      "id": "t-f053",
+      "title": "SIMOVERT F053 — إشارة سرعة",
+      "station": "safety",
+      "employee": "e7",
+      "status": "waiting",
+      "priority": "high",
+      "next_station": "safety",
+      "details": "عطل درايف ونش. متسجل ومستني قياس الإنكودر."
+    },
+    {
+      "id": "t-estop",
+      "title": "إنتر لوك زر الطوارئ — ترولي",
+      "station": "safety",
+      "employee": "e7",
+      "status": "done",
+      "priority": "medium",
+      "deadline": "2026-12-09T14:00:00+02:00",
+      "next_station": "safety",
+      "details": "شغل TIA Portal على دورة الطوارئ، اتظبط 9/12."
+    }
+  ]
+}
