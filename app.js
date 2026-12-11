@@ -97,8 +97,8 @@
   function fitCamera() {
     var narrow = window.innerWidth < 640;
     var vFov = camera.fov * Math.PI / 180;
-    var halfH = narrow ? 10.4 : 10.8;
-    var halfW = narrow ? 12.6 : 13.2;
+    var halfH = narrow ? 11.2 : 11.7;
+    var halfW = narrow ? 13.8 : 14.8;
     var rH = halfH / Math.tan(vFov / 2);
     var hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
     var rW = halfW / Math.tan(hFov / 2);
@@ -382,7 +382,7 @@
     sign.scale.set(3.3, 0.78, 1);
     var dz = (st.door === 'n') ? -halfD : (st.door === 's') ? halfD : 0;
     var dx = (st.door === 'e') ? halfW : (st.door === 'w') ? -halfW : 0;
-    sign.position.set(dx, WALL_H + 1.95, dz + (st.door === 'n' ? -0.35 : st.door === 's' ? 0.35 : 0));
+    sign.position.set(0, WALL_H + 2.42, 0);
     g.add(sign);
 
     parent.add(g);
